@@ -1,0 +1,22 @@
+package tcs.app;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.boot.autoconfigure.domain.EntityScan;
+import org.springframework.context.annotation.ComponentScan;
+import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
+
+
+@SpringBootApplication
+@ComponentScan({"tcs.controllers", "tcs.services"})
+@EntityScan({"tcs.models"})
+@EnableJpaRepositories({"tcs.repository"})
+
+public class AppApplication {
+
+	public static void main(String[] args) {
+		SpringApplication.run(AppApplication.class, args);
+		System.out.println("hello Spring boot");
+	}
+
+}
